@@ -1,5 +1,11 @@
 package com.jetbrains.lang.makefile;
 
+import consulo.annotation.access.RequiredReadAction;
+import consulo.util.concurrent.coroutine.Coroutine;
+import consulo.navigation.NavigationResult;
+import consulo.navigation.NavigationRequest;
+import consulo.navigation.NavigateOptions;
+import consulo.navigation.Navigatable;
 import com.jetbrains.lang.makefile.psi.MakefileTarget;
 import consulo.fileEditor.structureView.StructureViewTreeElement;
 import consulo.fileEditor.structureView.tree.TreeElement;
@@ -35,20 +41,14 @@ public class MakefileStructureViewElement implements StructureViewTreeElement {
     }
 
     @Override
-    public boolean canNavigate() {
-        return myElement instanceof NavigationItem item && item.canNavigate();
+    public Coroutine<NavigationRequest, NavigationResult> navigateAsync() {
+        return myElement instanceof NavigationItem navItem ? navItem.navigateAsync() : Navigatable.noNavigation();
     }
 
     @Override
-    public boolean canNavigateToSource() {
-        return myElement instanceof NavigationItem item && item.canNavigateToSource();
-    }
-
-    @Override
-    public void navigate(boolean requestFocus) {
-        if (myElement instanceof NavigationItem item) {
-            item.navigate(requestFocus);
-        }
+    @RequiredReadAction
+    public NavigateOptions calcNavigateOptions() {
+        return myElement instanceof NavigationItem navItem ? navItem.calcNavigateOptions() : NavigateOptions.NONE;
     }
 
     @Override

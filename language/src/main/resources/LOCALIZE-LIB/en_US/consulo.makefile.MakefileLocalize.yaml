@@ -26,8 +26,6 @@ attribute.descriptor.variable.name:
     text: Variable Name
 attribute.descriptor.variable.value:
     text: Variable Value
-configurable.name:
-    text: Make
 filetype.makefile.description:
     text: GNU Makefile
 makefile.inspection.group.name:

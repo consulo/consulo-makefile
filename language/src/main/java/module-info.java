@@ -10,7 +10,6 @@ module consulo.makefile {
     requires consulo.code.editor.api;
     requires consulo.color.scheme.api;
     requires consulo.component.api;
-    requires consulo.configurable.api;
     requires consulo.document.api;
     requires consulo.execution.api;
     requires consulo.file.editor.api;
@@ -19,7 +18,6 @@ module consulo.makefile {
     requires consulo.index.io;
     requires consulo.language.api;
     requires consulo.language.code.style.api;
-    requires consulo.language.code.style.ui.api;
     requires consulo.language.editor.api;
     requires consulo.language.impl;
     requires consulo.language.spellchecker.api;
